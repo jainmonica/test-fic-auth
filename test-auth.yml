@@ -1,0 +1,26 @@
+name: Test Azure FIC Login
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  test-login:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          client-id: 3decda76-8b78-42c4-945f-18851fb0bbc0
+          tenant-id: 72f988bf-86f1-41af-91ab-2d7cd011db47
+          subscription-id: debf0b74-f38d-41ee-86d4-e32f5fe61a63
+
+      - name: Show Azure Account
+        run: az account show
